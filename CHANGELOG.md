@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/smithadifd/workspace/compare/v0.1.4...v0.1.5) (2026-11-28)
+
+
+### Documentation
+
+* pin README install example to a release tag ([#18](https://github.com/smithadifd/workspace/issues/18)) ([e029efe](https://github.com/smithadifd/workspace/commit/e029efee1a638c4e2871d54015ce4e2424dc4b23))
+
 ## [0.1.4](https://github.com/smithadifd/workspace/compare/v0.1.3...v0.1.4) (2026-11-20)
 
 
