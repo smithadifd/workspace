@@ -334,9 +334,11 @@ You need Python 3.11 or newer. Install with [pipx](https://pipx.pypa.io/), which
 puts `workspace` on your `PATH` in an environment of its own:
 
 ```sh
-pipx install git+https://github.com/smithadifd/workspace
+pipx install git+https://github.com/smithadifd/workspace@vX.Y.Z
 workspace --version
 ```
+
+Replace `vX.Y.Z` with the latest release tag from the [Releases page](https://github.com/smithadifd/workspace/releases).
 
 To work on it, install from a clone into a virtual environment:
 
