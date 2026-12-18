@@ -338,7 +338,32 @@ pipx install git+https://github.com/smithadifd/workspace@vX.Y.Z
 workspace --version
 ```
 
-Replace `vX.Y.Z` with the latest release tag from the [Releases page](https://github.com/smithadifd/workspace/releases).
+Replace `vX.Y.Z` with the newest release tag. This command prints it (it needs
+`git` and the network):
+
+```sh
+git ls-remote --tags --refs --sort=-v:refname https://github.com/smithadifd/workspace.git 'v*' | sed -n '1s|.*refs/tags/||p'
+```
+
+[CHANGELOG.md](CHANGELOG.md) says what each release changed.
+
+Without pipx, install the same tag into a virtual environment made with a
+Python 3.11 or newer (here `python3.12`), and run `workspace` from that
+environment's `bin` folder, by its full path or with that folder on your
+`PATH`:
+
+```sh
+mkdir -p ~/workspace-cli
+cd ~/workspace-cli
+python3.12 -m venv .venv
+.venv/bin/python -m pip install git+https://github.com/smithadifd/workspace@vX.Y.Z
+.venv/bin/workspace --version
+```
+
+pip may also print a notice that a new release of pip is available; it does
+not affect the install. The session prompt's hook runs `workspace prompt` by
+name, so if you turn it on, that `bin` folder must be on the `PATH` Claude Code
+starts with.
 
 To work on it, install from a clone into a virtual environment:
 
@@ -352,6 +377,31 @@ python3 -m venv .venv
 
 From a clone with PyYAML available, `python3 -m workspace <verb>` is the same as
 `workspace <verb>`.
+
+### Upgrade, roll back and uninstall
+
+To move to another tag, newer or older, install it over the one you have:
+
+```sh
+pipx install --force git+https://github.com/smithadifd/workspace@vX.Y.Z
+workspace --version
+```
+
+In the virtual environment, run its `.venv/bin/python -m pip install` line
+again, with that tag, from the folder that holds `.venv`.
+
+Your workspace folders are not part of the install: moving the command to
+another tag, or removing it, changes none of their files. Another release may
+render the map or the settings differently, so after a move run
+`workspace check` on each workspace; when it reports a stale map, run the
+`workspace gen` command it names and confirm the plan with
+`--write --expect HASH`.
+
+To uninstall, run `pipx uninstall workspace`, or delete the virtual
+environment's folder (`~/workspace-cli` above). If you turned on the session
+prompt, turn it off first, as
+[The session prompt](#the-session-prompt-optional-off-by-default) says, so that
+no SessionStart hook is left running a command that is gone.
 
 ## Usage
 
